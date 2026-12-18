@@ -34,8 +34,8 @@ class BoardModel(private val gridSize: Int) {
         creatures[newRow][newColumn] = state // 1 if alive 0 if not alive
     }
 
-    fun nextGeneration(creatures: Array<IntArray>, gridSize: Int): Array<IntArray> {
-        val newCreatures = creatures.map { it.copyOf() }.toTypedArray()
+    fun nextGeneration(): BoardModel {
+        val newBoard = this.copy()
 
         for (row in 0..<gridSize) {
             for (column in 0..<gridSize) {
@@ -45,18 +45,18 @@ class BoardModel(private val gridSize: Int) {
                 if (creatures[row][column] == 1) { // Cell is alive
                     // Die of loneliness or overcrowded
                     if (liveNeighbours !in 2..3) {
-                        newCreatures[row][column] = 0 // Creature dies
+                        newBoard.creatures[row][column] = 0 // Creature dies
                     }
                 } else { // Cell is dead
                     if (liveNeighbours == 3) {
-                        newCreatures[row][column] = 1 // Creature is born
+                        newBoard.creatures[row][column] = 1 // Creature is born
                     }
                 }
             }
         }
 
 
-        return newCreatures
+        return newBoard
     }
 
     fun applyDesignPattern(
@@ -64,18 +64,27 @@ class BoardModel(private val gridSize: Int) {
         column: Int,
         designType: DesignType,
         swapXY:  Boolean
-    ) {
-        if (creatures[row][column] == 0) {
+    ): BoardModel {
+        val newBoardModel = this.copy()
+        if (newBoardModel.creatures[row][column] == 0) {
             for (offset in designType.offsetDesign) {
                 val dx = if (swapXY) offset.first else offset.second
                 val dy = if (swapXY) offset.second else offset.first
 
-                safelyAssignCreatureState(
+                newBoardModel.safelyAssignCreatureState(
                     i = row + dx,
                     j = column + dy,
                     state = 1
                 )
             }
         }
+        return newBoardModel
+    }
+
+    // Deep Copy
+    fun copy(): BoardModel {
+        val newModel = BoardModel(gridSize)
+        newModel.creatures = creatures.map { it.copyOf() }.toTypedArray()
+        return newModel
     }
 }
