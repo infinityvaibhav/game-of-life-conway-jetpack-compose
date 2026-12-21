@@ -4,13 +4,7 @@ An Android implementation of [Conway's Game of Life](https://en.wikipedia.org/wi
 
 ## App Demo
 
-<!-- 
-  TODO: Drag and drop your app demo .webm file here!
-  GitHub will automatically upload it and replace this comment with the video link.
--->
-<div align="center">
-  <em>Drop your .webm demo video here</em>
-</div>
+https://github.com/user-attachments/assets/6ebcd599-bcba-4f5b-b726-e4579fc1910a
 
 ## Features
 * **Interactive Grid:** Tap cells to toggle their alive/dead state.
